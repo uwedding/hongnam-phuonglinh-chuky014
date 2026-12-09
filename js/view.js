@@ -648,13 +648,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     _wbMark('before Ap dung ten khach (class_tenKhachMoi)');
     // --- Áp dụng tên khách cho class_tenKhachMoi khi có ?name= hoặc ?n= trong URL ---
+    function decodeGuestName(raw) {
+        let s = String(raw || '').trim();
+        for (let i = 0; i < 3 && /%[0-9A-Fa-f]{2}/.test(s); i++) {
+            try {
+                const dec = decodeURIComponent(s);
+                if (dec === s) break;
+                s = dec;
+            } catch (e) {
+                break;
+            }
+        }
+        return s.replace(/%20/gi, ' ').trim();
+    }
+
     (function applyGuestNameToElements() {
         // data-wb-guest: PHP nhúng vào <html> khi nhận được ?n=
         const dataGuest = document.documentElement.getAttribute('data-wb-guest') || '';
         const hasExplicit = window.GUEST_NAME_EXPLICIT === true;
         const searchParams = new URLSearchParams(window.location.search);
         const hashParams = window.location.hash ? new URLSearchParams(window.location.hash.slice(1)) : null;
-        const nameParam = (searchParams.get('name') || (hashParams ? hashParams.get('name') : '') || '').trim();
+        const rawNameParam = searchParams.get('name') || (hashParams ? hashParams.get('name') : '') || '';
+        const nameParam = decodeGuestName(rawNameParam);
         const nParam = searchParams.get('n');
         // Fallback: đọc #n= từ hash (Facebook/Zalo IAB có thể strip ?n= khỏi query string
         // nhưng hash được preserve — link format: ?n=3#n=3)
