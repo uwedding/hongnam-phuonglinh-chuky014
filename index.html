@@ -1349,6 +1349,13 @@
             box-shadow: 0 4px 10px -4px rgba(172, 113, 52, .9);
         }
 
+        .edit_Calendar .calendar-day.party-day {
+            background: #D49A2C !important;
+            color: #fff !important;
+            font-weight: 700;
+            box-shadow: 0 4px 10px -4px rgba(212, 154, 44, .9);
+        }
+
         /* ================= 3. LỄ THÀNH HÔN ================= */
         .w21-the-le {
             position: relative;
@@ -6811,6 +6818,21 @@
                         <script>
                             setCalendarColors({ textColor: '#8C695A', textHeader: '#8C695A', wrapperBg: '#FFFFFF80', dayBg: '#ECDBD4', headerBg: '#ECDBD4', selectedBg: '#AC7134' });
                             setCalendarDate(2026, 12, 20, 'multiple');
+                            // Ngày ăn tiệc (để null nếu không cần highlight riêng)
+                            window.WB_PARTY_DATE = { year: 2026, month: 12, day: 19, bg: '#D49A2C' };
+                            window.applyPartyCalendarDay = function () {
+                                var p = window.WB_PARTY_DATE;
+                                var body = document.getElementById('calendar-body');
+                                if (!p || !p.day || !body) return;
+                                body.querySelectorAll('.calendar-day:not(.empty)').forEach(function (cell) {
+                                    var d = parseInt(cell.textContent, 10);
+                                    if (d === +p.day) {
+                                        cell.classList.add('party-day');
+                                        if (p.bg) cell.style.setProperty('background', p.bg, 'important');
+                                    }
+                                });
+                            };
+                            window.applyPartyCalendarDay();
                         </script>
                     </div>
                 </div>
@@ -7228,9 +7250,9 @@
                     </div>
                 </div>
                 <div class="w21-moi-tai" data-wb-map-nguon="ten:.noi|dc:.dc">
-                    <div id="TXT_MOI_TAI" class="ClientEditText tai w21-hien" data-hieu-ung="len">
+                    <!-- <div id="TXT_MOI_TAI" class="ClientEditText tai w21-hien" data-hieu-ung="len">
                         <p class="ladi-headline">TẠI NHÀ HÀNG</p>
-                    </div>
+                    </div> -->
                     <div id="TXT_MOI_NOI" class="ClientEditText noi w21-mot-dong w21-hien" data-hieu-ung="nay">
                         <p class="ladi-headline groom">Tư Gia Nhà Trai</p>
                         <p class="ladi-headline bride">Tư Gia Nhà Gái</p>
@@ -7639,7 +7661,7 @@
 
         <div class="w21-vach w21-tt" aria-hidden="true"></div>
 
-        <section id="SECTION_TRUYEN" data-tmx-ten="Chuyện tình" class="w21-phan w21-truyen SEC-Story">
+        <!-- <section id="SECTION_TRUYEN" data-tmx-ten="Chuyện tình" class="w21-phan w21-truyen SEC-Story">
             <div class="ladi-section-background"></div>
             <div id="TXT_TR_TD" class="ClientEditText w21-td w21-viet w21-gr w21-hien" data-hieu-ung="nay">
                 <h2 class="ladi-headline">Love Story</h2>
@@ -7905,7 +7927,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
         <div class="w21-vach w21-tt" aria-hidden="true"></div>
 
@@ -8041,7 +8063,7 @@
 
         <div class="w21-vach w21-tt" aria-hidden="true"></div>
 
-        <section id="SECTION_DC" data-tmx-ten="Dress code" class="w21-phan w21-dc SEC-display" data-wb-khoi="dresscode">
+        <!-- <section id="SECTION_DC" data-tmx-ten="Dress code" class="w21-phan w21-dc SEC-display" data-wb-khoi="dresscode">
             <div class="ladi-section-background"></div>
             <div id="TXT_DC_TD" class="ClientEditText w21-td w21-viet w21-gr w21-hien" data-hieu-ung="nay">
                 <h2 class="ladi-headline">Dresscode</h2>
@@ -8055,7 +8077,7 @@
                     <div class="ladi-html-code"></div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
         <div class="w21-vach w21-tt" aria-hidden="true"></div>
 
@@ -9602,6 +9624,7 @@
                             });
                         })();
                     }
+                    if (typeof window.applyPartyCalendarDay === 'function') window.applyPartyCalendarDay();
                 } else if (tries >= maxTries) {
                     clearInterval(iv);
                 }
