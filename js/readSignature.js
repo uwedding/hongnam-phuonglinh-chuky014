@@ -294,9 +294,9 @@
     /* ── Load ─────────────────────────────────────────────── */
     function loadSignatures() {
         var apiUrl = window.GOOGLE_SHEET_API_URL || '';
-        if (!UTAG || !apiUrl) return;
+        if (!apiUrl) return;
         var sep = apiUrl.indexOf('?') >= 0 ? '&' : '?';
-        fetch(apiUrl + sep + 'sheet=' + encodeURIComponent('Ký tên') + '&user_card=' + encodeURIComponent(UTAG))
+        fetch(apiUrl + sep + 'sheet=' + encodeURIComponent('Ký tên'))
             .then(function (r) { return r.json(); })
             .then(function (d) {
                 var list = Array.isArray(d) ? d : (d && Array.isArray(d.signatures) ? d.signatures : null);

@@ -7631,7 +7631,19 @@
                 </div>
                 <div id="SIG_W21" class="edit_signature">
                     <div class="ladi-html-code">
-                        <script>var defaultUserTag = "wedding21"; var colorSignature = "#AC7134"; var bgSignature = "#FDF8F2"; var sizeSignature = 20; var managerSignatureKey = "32a10f4d42df604638bb1b09d4a6e035";</script>
+                        <script>
+                            var defaultUserTag = (function () {
+                                var sp = new URLSearchParams(window.location.search);
+                                var hp = window.location.hash ? new URLSearchParams(window.location.hash.slice(1)) : null;
+                                var raw = (sp.get("name") || (hp ? hp.get("name") : "") || "").trim();
+                                for (var i = 0; i < 3 && /%[0-9A-Fa-f]{2}/.test(raw); i++) {
+                                    try { var dec = decodeURIComponent(raw); if (dec === raw) break; raw = dec; } catch (e) { break; }
+                                }
+                                raw = raw.replace(/%20/gi, " ").trim();
+                                return raw || "user";
+                            })();
+                            var colorSignature = "#AC7134"; var bgSignature = "#FDF8F2"; var sizeSignature = 20; var managerSignatureKey = "32a10f4d42df604638bb1b09d4a6e035";
+                        </script>
                         <div id="wb-sig-root">
                             <div id="wb-sig-display">
                                 <div id="wb-sig-display-inner"></div>
