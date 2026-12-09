@@ -100,8 +100,8 @@
     function _initScrollReveal() {
         var rect   = dispEl.getBoundingClientRect();
         var inView = rect.top < window.innerHeight && rect.bottom > 0;
-        if (_revealDone || inView) { _revealAll(); return; }
-        if (typeof IntersectionObserver === 'undefined') { _revealAll(); return; }
+        if (_revealDone || inView) { _revealDone = true; _revealAll(); return; }
+        if (typeof IntersectionObserver === 'undefined') { _revealDone = true; _revealAll(); return; }
         if (_revealIO) return;
         _revealIO = new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) return;
@@ -109,7 +109,7 @@
             _revealIO   = null;
             _revealDone = true;
             _revealAll();
-        }, { threshold: 0.15 });
+        }, { threshold: 0.01 });
         _revealIO.observe(dispEl);
     }
 
